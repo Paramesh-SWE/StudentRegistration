@@ -4,21 +4,17 @@ class Student:
         self.class_room = class_room
         self.id = id
         
-    def get_name(self):
+    def get_name(self) -> str:
         return f"The student name is {self.name}"
     
-    def get_class(self):
+    def get_class(self) -> str:
         return f"The student classroom is {self.class_room}"
     
-    def get_id(self):
+    def get_id(self) -> str:
         return f"The student ID is {self.id}"
-    
-    def get_student_details(self):
-        return {
-            "Name": self.name,
-            "Class": self.class_room,
-            "ID": self.id
-        }
+        
+    def get_student_data(self) -> List[str | int]:
+        return [self.id,self.name,self.class_room]
 
 
 if __name__ == "__main__":
