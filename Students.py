@@ -1,5 +1,6 @@
 from utils import input_validation
 from database import student_worksheet
+import questionary
 
 class Student:
     def __init__(self, name: str, class_room: int, id: int):
@@ -21,6 +22,19 @@ class Student:
     
     
 students_list = student_worksheet.get_all_values()[1:]
+
+def student_main():
+    options = ["1. Add Student", "2. Fetch Student Information"]
+    inp = questionary.select("Please select any of the action:", options).ask()
+    
+    if inp == "1. Add Student":
+        add_student()
+    elif inp == "2. Fetch Student Information":
+        if len(students_list) > 0:
+            print(get_student_info())
+        else:
+            print(f"\nPlease add students before to enquire.")
+            
 
 def add_student() -> Student: 
     name = input_validation("Please enter the Student's Name", str, 5, 30).capitalize()

@@ -26,6 +26,18 @@ class Course:
 courses_list = course_worksheet.get_all_values()[1:]
 teachers_list = teacher_worksheet.get_all_values()[1:]
 
+def course_main():
+    options = ["1. Add Course", "2. Fetch Course Information"]
+    inp = questionary.select("Please select any of the action:", options).ask()
+    
+    if inp == "1. Add Course":
+        add_course()
+    elif inp == "2. Fetch Course Information":
+        if len(courses_list) > 0:
+            print(get_course_info())
+        else:
+            print(f"\nPlease add courses before to enquire.")
+
 def add_course() -> Course: 
     course = input_validation("Please enter the course name", str, 5, 20).capitalize()
     

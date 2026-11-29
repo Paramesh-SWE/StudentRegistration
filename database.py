@@ -13,9 +13,6 @@ client = gspread.authorize(creds)
 sheet_id = os.getenv("SHEET_ID")
 sheet = client.open_by_key(sheet_id)
 
-# ws = sheet.worksheet("Students")
-# ws.resize(rows = 500, cols = 3)
-
 if __name__ == "__main__":   
     try:
         #Create other worksheets
